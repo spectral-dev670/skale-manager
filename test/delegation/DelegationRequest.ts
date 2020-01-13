@@ -107,7 +107,7 @@ contract("DelegationRequestManager", ([owner, holder1, holder2, validator, valid
             amount = 100;
             delegationPeriod = 3;
             info = "VERY NICE";
-            delegationService.registerValidator(
+            await delegationService.registerValidator(
                 "ValidatorName",
                 "Really good validator",
                 500,
@@ -118,7 +118,7 @@ contract("DelegationRequestManager", ([owner, holder1, holder2, validator, valid
         it("should reject delegation if validator with such id doesn't exist", async () => {
             const nonExistedValidatorId = 1;
             await delegationService.delegate(nonExistedValidatorId, amount, delegationPeriod, info, {from: holder1})
-                .should.be.eventually.rejectedWith("Validator is not registered");
+                .should.be.eventually.rejectedWith("Validator does not exist");
         });
 
         it("should reject delegation if it doesn't meet minimum delegation amount", async () => {
