@@ -1,4 +1,4 @@
-pragma solidity ^0.5.3;
+pragma solidity 0.5.16;
 
 import "@openzeppelin/contracts/introspection/IERC1820Registry.sol";
 import "@openzeppelin/contracts/token/ERC777/IERC777Recipient.sol";
@@ -19,7 +19,7 @@ contract SkaleManagerMock is Permissions, IERC777Recipient {
 
     function payBounty(uint validatorId, uint amount) external {
         SkaleToken skaleToken = SkaleToken(contractManager.getContract("SkaleToken"));
-        skaleToken.send(contractManager.getContract("DelegationService"), amount, abi.encode(validatorId));
+        skaleToken.send(contractManager.getContract("Distributor"), amount, abi.encode(validatorId));
     }
 
     function tokensReceived(
