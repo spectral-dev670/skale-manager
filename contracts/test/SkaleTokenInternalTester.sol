@@ -22,10 +22,7 @@
 pragma solidity 0.8.17;
 
 import { SkaleToken } from "../SkaleToken.sol";
-
-interface ISkaleTokenInterfaceTester {
-    function getMsgData() external view returns (bytes memory msgData);
-}
+import { ISkaleTokenInterfaceTester } from "./interfaces/ISkaleTokenInterfaceTester.sol";
 
 
 contract SkaleTokenInternalTester is SkaleToken, ISkaleTokenInterfaceTester {
